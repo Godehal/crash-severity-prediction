@@ -166,6 +166,8 @@ def predict(req: PredictRequest):
 
         # Keep only trained features
         input_df = input_df.reindex(columns=ALL_FEATURES)
+        print("EXPECTED FEATURES:", ALL_FEATURES)
+        print("RECEIVED DATA:", req_dict)
 
         # Force correct types (FIXES your error)
         for col in input_df.columns:
@@ -224,7 +226,7 @@ if __name__ == "__main__":
     print("\n🚀 Starting CrashSight Pro API …")
     print("   Swagger docs → http://localhost:8000/docs")
     print("   Predict      → POST http://localhost:8000/predict\n")
-    import os
+    
 port = int(os.environ.get("PORT", 8000))
 uvicorn.run(app, host="0.0.0.0", port=port)
 
